@@ -1,0 +1,88 @@
+<main class="login-page">
+  <mat-card class="login-card" appearance="outlined" aria-labelledby="login-title">
+    <mat-card-content>
+      <header class="login-header">
+        <!-- TODO: Integrar selector de idioma / navbar (legacy: app-navbar) -->
+        <a matButton routerLink="/contact">Contacto</a>
+      </header>
+
+      <div class="login-content">
+        <div class="login-brand">
+          <!-- TODO: Migrar el logo badgeGo-icon.svg a public/images/ y usar NgOptimizedImage -->
+          <div class="brand-placeholder" aria-hidden="true">badgeGo</div>
+        </div>
+
+        <div class="login-form-container">
+          <h1 id="login-title" class="form-title">Iniciar sesión</h1>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Correo electrónico</mat-label>
+              <mat-icon matPrefix aria-hidden="true">person</mat-icon>
+              <input
+                matInput
+                type="email"
+                formControlName="email"
+                placeholder="name@example.com"
+                autocomplete="email"
+              />
+              @if (loginForm.controls.email.hasError('required')) {
+                <mat-error>Campo obligatorio *</mat-error>
+              } @else if (loginForm.controls.email.hasError('email')) {
+                <mat-error>Ingresa un correo electrónico válido</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Contraseña</mat-label>
+              <mat-icon matPrefix aria-hidden="true">vpn_key</mat-icon>
+              <input
+                matInput
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+              />
+              <button
+                matIconButton
+                matSuffix
+                type="button"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                [attr.aria-pressed]="!hidePassword()"
+              >
+                <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+              @if (loginForm.controls.password.hasError('required')) {
+                <mat-error>Campo obligatorio *</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="forgot-password">
+              <a routerLink="/forgotpassword" class="text-link">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button
+              matButton="filled"
+              type="submit"
+              class="w-full submit-button"
+              [disabled]="loginForm.invalid || isSubmitting()"
+            >
+              Iniciar sesión
+            </button>
+
+            <p class="signup-prompt">
+              ¿No tienes cuenta?
+              <!-- TODO: Integrar componente/ruta de registro (legacy: app-register) -->
+              <a routerLink="/register" class="text-link">Regístrate</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <footer class="login-footer">
+    <p>© 2026 badgeGo</p>
+  </footer>
+</main>
